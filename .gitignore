@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+results/
+training_data/
+models/
+.venv-train/

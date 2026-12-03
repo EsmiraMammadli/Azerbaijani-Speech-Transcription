@@ -1,0 +1,10 @@
+# PyTorch ayrıca quraşdırılır (CUDA build). Qalanı:
+transformers>=4.44
+accelerate
+numpy
+silero-vad
+noisereduce
+# Gradio 6 bəzi parametrləri dəyişib (Textbox.show_copy_button silinib, theme launch()-a keçib).
+# Kod 5.x üçün yazılıb; 6.x-ə sonra miqrasiya edəcəyik.
+gradio>=5.20,<6
+jiwer

@@ -1,0 +1,36 @@
+"""Qiymətləndirmə üçün mətn normallaşdırması (Phase 3).
+
+Eyni qayda HƏM referansa, HƏM modelin çıxışına tətbiq olunur:
+  1. Unicode NFC (hərf + ayrıca nöqtə/işarə kimi yazılmış formalar tək simvola çevrilir)
+  2. Türk/Azərbaycan kiçik hərf xəritəsi:  I -> ı,  İ -> i   (Python-un .lower() bunu səhv edir)
+  3. [?] (anlaşılmayan yer) işarəsi silinir
+  4. Durğu işarələri və simvollar boşluğa çevrilir; hərf və rəqəmlər qalır
+  5. Boşluqlar təkləşdirilir
+
+Diakritiklər QORUNUR: ə, ğ, ı, ö, ş, ü, ç öz yerində qalır, e ilə ə bərabərləşdirilmir.
+Rəqəmlər çevrilmir: "40" ilə "qırx" fərqli söz sayılır (məlum məhdudiyyət, Phase 4-də ölçüləcək).
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+
+_TURKIC_LOWER = {"I": "ı", "İ": "i"}
+_UNCLEAR = re.compile(r"\[\?\]")
+
+
+def count_unclear(text: str) -> int:
+    """Referansda neçə [?] (anlaşılmayan yer) işarəsi var."""
+    return len(_UNCLEAR.findall(text))
+
+
+def normalize(text: str) -> str:
+    text = unicodedata.normalize("NFC", text)
+    text = "".join(_TURKIC_LOWER.get(ch, ch) for ch in text)
+    text = text.lower()
+    text = _UNCLEAR.sub(" ", text)
+    kept = []
+    for ch in text:
+        # L = hərf, N = rəqəm, M = birləşdirici işarə. Qalan hər şey (durğu, simvol, boşluq) -> boşluq
+        kept.append(ch if unicodedata.category(ch)[0] in ("L", "N", "M") else " ")
+    return " ".join("".join(kept).split())

@@ -1,0 +1,5 @@
+id,category,split,audio,ref
+telefon_05,telefon,dev,data/audio/telefon_05.wav,data/ref/telefon_05.txt
+sakit_01,sakit,dev,data/audio/sakit_01.wav,data/ref/sakit_01.txt
+kuylu_01,kuylu,dev,data/audio/kuylu_01.wav,data/ref/kuylu_01.txt
+sakit_02,sakit,test,data/audio/sakit_02.wav,data/ref/sakit_02.txt
