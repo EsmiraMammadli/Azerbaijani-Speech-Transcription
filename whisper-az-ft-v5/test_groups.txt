@@ -1,0 +1,8 @@
+# Sabit test zəngləri (müqayisə üçün dəyişməyin)
+rec01__telefon__01
+zeng16__telefon__01
+zeng14__telefon__01
+rec26__telefon__01
+zeng07__telefon__01
+rec13__telefon__01
+zeng31__telefon__01
