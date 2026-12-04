@@ -15,7 +15,7 @@ bu layihənin `normalize_azerbaijani.py`-si ilə rəqəm bir qədər fərqli ç�
 ## Bu layihədə müqayisə (mövcud kodla, kodu dəyişmədən)
 ```
 # 1) modeli HF-dən çəkməyi yoxlayın; config.py MODEL_ID-ni env-dən oxuyur
-set AZSTT_MODEL_ID=Zarifamsyv/whisper-az-ft-v5         (PowerShell: $env:AZSTT_MODEL_ID="<HF_MODEL_ID>")
+set AZSTT_MODEL_ID=Zarifamsyv/whisper-az-ft-v6      (PowerShell: $env:AZSTT_MODEL_ID="<HF_MODEL_ID>")
 
 # 2) test manifestini düzəldin (all_audios qovluğu lazımdır)
 python whisper-az-ft-v5/make_manifest.py <all_audios yolu>
