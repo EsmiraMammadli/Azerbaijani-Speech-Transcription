@@ -1,0 +1,6 @@
+# Colab GPU runtime supplies CUDA-enabled PyTorch. Local runs need PyTorch >=2.7.
+transformers==5.3.0
+peft==0.18.1
+accelerate==1.12.0
+jiwer==4.0.0
+numpy>=1.26,<3
