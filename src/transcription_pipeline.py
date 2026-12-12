@@ -23,10 +23,11 @@ VALID_MODES = ("auto", "on", "off")
 _ASR: AzerbaijaniASR | None = None
 
 
-def get_asr() -> AzerbaijaniASR:
+def get_asr(model_id: str | None = None) -> AzerbaijaniASR:
     global _ASR
-    if _ASR is None:
-        _ASR = AzerbaijaniASR(config.MODEL_ID)
+    selected = model_id or config.MODEL_ID
+    if _ASR is None or _ASR.model_id != selected:
+        _ASR = AzerbaijaniASR(selected)
     return _ASR
 
 
@@ -63,7 +64,8 @@ class TranscriptionResult:
     level_gain_db: float = 0.0        # səviyyə normallaşdırması tətbiq olunubsa, neçə dB qaldırılıb
 
 
-def transcribe_azerbaijani(audio_path: str | None, noise_reduction_mode: str = config.DEFAULT_NOISE_MODE) -> TranscriptionResult:
+def transcribe_azerbaijani(audio_path: str | None, noise_reduction_mode: str = config.DEFAULT_NOISE_MODE, *,
+                            model_id: str | None = None) -> TranscriptionResult:
     """audio_path: fayl yolu (yüklənmiş və ya mikrofonla yazılmış). noise_reduction_mode: 'auto' | 'on' | 'off'."""
     if noise_reduction_mode not in VALID_MODES:
         raise ValueError(f"Naməlum rejim: {noise_reduction_mode!r}")
@@ -81,7 +83,7 @@ def transcribe_azerbaijani(audio_path: str | None, noise_reduction_mode: str = c
         boosted, gain_db = boost_quiet_audio(audio.samples)
         if gain_db > 0:
             audio = replace(audio, samples=boosted)
-    asr = get_asr()
+    asr = get_asr(model_id)
     asr.load()                      # model yüklənməsi emal vaxtına daxil edilməsin
 
     t0 = time.perf_counter()

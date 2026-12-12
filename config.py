@@ -9,6 +9,15 @@ APP_TITLE = "AzSpeech AI — Azərbaycan Dilində Səsdən Mətnə"
 # ---------------------------------------------------------------- Model
 # CPU-da işləyirsinizsə: PowerShell-də  $env:AZSTT_MODEL_ID="LocalDoc/azerbaijani-whisper-small"
 MODEL_ID: str = os.environ.get("AZSTT_MODEL_ID", "LocalDoc/azerbaijani-whisper-turbo")
+MODEL_CHOICES = {"Əsas model": MODEL_ID}
+for label, variable in (
+    ("Esmira · Whisper Small Full", "AZSTT_SMALL_MODEL"),
+    ("Esmira · Whisper Turbo LoRA", "AZSTT_TURBO_MODEL"),
+):
+    model_path = os.getenv(variable, "").strip()
+    if model_path and model_path not in MODEL_CHOICES.values():
+        MODEL_CHOICES[label] = model_path
+
 LANGUAGE: str = "az"          # Whisper dil kodu: Azərbaycan dili
 TASK: str = "transcribe"      # "translate" DEYİL — mətn dilini dəyişmirik
 NUM_BEAMS: int = 5            # 5 = beam search (təkrarlanma qoruyucusu ilə). 1 = daha sürətli. Phase 5-də ölçüb qərar verəcəyik.
@@ -54,7 +63,7 @@ NORMALIZE_MAX_GAIN_DB: float = 20.0      # ən çox neçə dB qaldırıla bilər
 # ---------------------------------------------------------------- Mikrofon yazılarının test dəsti üçün saxlanması
 # True: «Səs yaz» tabında «Test dəstinə saxla» seçimi görünür (YALNIZ istifadəçi işarələyəndə saxlayır).
 # Proqramı həmkarlara verməzdən əvvəl söndürün:  $env:AZSTT_ALLOW_SAVE="0"  və ya aşağıda False yazın.
-ALLOW_SAVE_RECORDINGS: bool = os.environ.get("AZSTT_ALLOW_SAVE", "1") == "1"
+ALLOW_SAVE_RECORDINGS: bool = os.environ.get("AZSTT_ALLOW_SAVE", "0" if os.getenv("SPACE_ID") else "1") == "1"
 DATA_DIR: Path = Path(__file__).resolve().parent / "data"
 RECORDING_CATEGORIES: list[str] = ["mikrofon", "sakit", "kuylu", "danisiq", "resmi"]
 DEFAULT_RECORDING_CATEGORY: str = "mikrofon"
