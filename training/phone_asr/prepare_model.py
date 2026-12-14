@@ -55,6 +55,15 @@ def prepare(kind, result, output):
         card+=f'| {system} | {stats[system]["wer"]:.2%} | {stats[system]["cer"]:.2%} |\n'
     card+=f'\nThe test set is small and metrics should be interpreted with uncertainty.\n\nWeights SHA-256: `{digest}`\n\nThe repository contains model and tokenizer files only. Call recordings and transcriptions are excluded.\n'
     (output/'README.md').write_text(card,encoding='utf-8')
+    metrics = {
+        'base_revision': meta['revision'], 'train_clips': 392,
+        'val_clips': 42, 'test_clips': 46, 'test_calls': 7,
+        'reference_words': 1728, 'beams': 5, 'seed': 42,
+        'best_epoch': meta['best_epoch'],
+        'scores': {name: {key: stats[name][key] for key in ('wer', 'cer', 'wer_ci', 'cer_ci')}
+                   for name in ('base', 'finetuned')},
+    }
+    (output/'metrics.json').write_text(json.dumps(metrics, indent=2), encoding='utf-8')
     print('Verified export:',output,digest)
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
