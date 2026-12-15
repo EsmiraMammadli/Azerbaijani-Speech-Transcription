@@ -1,0 +1,34 @@
+# Private experiment inputs, predictions and evaluation details
+/audio/
+/train.csv
+/val.csv
+/test.csv
+/domain_terms.lex
+/eval_out/
+/hyp*/
+*.jsonl
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.zip
+*.log
+*.csv
+**/report.md
+**/summary.json
+**/run.json
+**/evaluation.json
+# Local artifacts and credentials
+.env
+.env.*
+.cache/
+checkpoints/
+checkpoint-*/
+merged/
+best_adapter/
+*.safetensors
+*.bin
+*.pt
+*.pth
+/small/
+/turbo/
